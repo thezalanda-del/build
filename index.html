@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>코웨이 제품 추천 | Coway</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- 헤더 -->
+    <header class="header">
+      <div class="header-inner">
+        <img src="https://www.coway.co.kr/renew/images/common/logo.png" alt="코웨이" class="logo" onerror="this.style.display='none'; document.getElementById('logo-text').style.display='block'" />
+        <span id="logo-text" class="logo-text" style="display:none">COWAY</span>
+        <p class="header-sub">나에게 맞는 제품 찾기</p>
+      </div>
+    </header>
+
+    <!-- 시작 화면 -->
+    <section id="screen-start" class="screen active">
+      <div class="start-hero">
+        <div class="start-icon">🏠</div>
+        <h1 class="start-title">코웨이 맞춤 제품 추천</h1>
+        <p class="start-desc">몇 가지 간단한 질문에 답하시면<br />나에게 딱 맞는 코웨이 렌탈 제품을 추천해 드려요!</p>
+        <button class="btn-primary" onclick="startSurvey()">추천 받기 시작</button>
+        <p class="start-time">소요 시간: 약 1분</p>
+      </div>
+    </section>
+
+    <!-- 설문 화면 -->
+    <section id="screen-survey" class="screen">
+      <div class="survey-container">
+        <div class="progress-bar-wrap">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+        <p class="progress-label" id="progress-label">1 / 6</p>
+
+        <div id="question-area"></div>
+
+        <div class="survey-nav">
+          <button class="btn-back" id="btn-back" onclick="prevQuestion()">← 이전</button>
+          <button class="btn-next" id="btn-next" onclick="nextQuestion()">다음 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 결과 화면 -->
+    <section id="screen-result" class="screen">
+      <div class="result-container">
+        <div class="result-header">
+          <div class="result-icon">✨</div>
+          <h2 class="result-title">추천 제품이 도착했어요!</h2>
+          <p class="result-desc" id="result-desc"></p>
+        </div>
+        <div id="product-list" class="product-list"></div>
+        <div class="result-actions">
+          <button class="btn-secondary" onclick="resetSurvey()">다시 추천 받기</button>
+          <a href="https://www.coway.co.kr" target="_blank" class="btn-primary">코웨이 공식 사이트 →</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="survey.js"></script>
+</body>
+</html>
